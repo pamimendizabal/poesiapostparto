@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poesía Postparto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: luminoso, femenino, sereno — un cuaderno de luz
+   IDEA: una lámina de acuarela con trazo de tinta fina
+   PICTURE: loto sobre el agua, montaña al fondo y luna menguante, en aguadas suaves
+   COLOUR and TYPE: crema de papel, tinta ciruela, aguadas rosa, azul niebla, salvia y oro pálido; Cormorant Garamond ligera + Jost
+   LAYOUT: lámina centrada arriba, título bajo ella, entradas tipo blog, vista de poema por hash, pie */
+:root{color-scheme:light;--bg:#fbf7f0;--paper:#fffdf9;--ink:#3b3343;--mute:#81778a;--rose:#c27689;--blush:#f3d3d8;--line:#ebe2d6}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.7 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Libre Baskerville",Baskerville,Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,18px)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.brand{font-family:"Libre Baskerville",Baskerville,serif;font-size:19px;font-style:italic;text-decoration:none}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--mute);font-size:16px}
+nav a:hover,nav a:focus-visible{color:var(--rose);outline:none}
+.hero{text-align:center;padding:28px 0 56px;background:radial-gradient(ellipse at 50% 35%,#fff 0%,var(--bg) 70%)}
+.scene{width:min(100%,400px);margin:0 auto 14px}
+.scene svg{width:100%;height:auto;display:block}
+.scene img{width:100%;height:auto;display:block;mix-blend-mode:multiply;filter:brightness(1.06) contrast(1.02);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%)}
+.hero h1{font-size:clamp(38px,6vw,66px);margin-top:-6px}
+.hero h1 i{color:var(--rose)}
+.hero p{color:var(--mute);font-size:18px;max-width:40ch;margin:14px auto 26px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 26px;border:1px solid var(--rose);border-radius:999px;color:var(--rose);text-decoration:none;font-size:16px;letter-spacing:.02em}
+.btn:hover,.btn:focus-visible{background:var(--rose);color:#fff;outline:none}
+.float{animation:fl 7s ease-in-out infinite;transform-origin:250px 400px}
+@keyframes fl{50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.float{animation:none}}
+.section{padding:clamp(40px,5vw,76px) 0}
+.section>.wrap>h2{font-size:clamp(28px,3.6vw,38px);text-align:center}
+.lede{color:var(--mute);margin:6px 0 36px;text-align:center}
+.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 32px}
+.cats a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:999px;background:var(--paper);text-decoration:none;color:var(--mute);font-size:15px}
+.cats a small{font-size:12px;opacity:.7}
+.cats a:hover,.cats a:focus-visible{border-color:var(--rose);color:var(--rose);outline:none}
+.cats a[aria-current=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.post{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.post:hover,.post:focus-visible{border-color:var(--blush);box-shadow:0 10px 30px -18px #c2768966;outline:none}
+.meta{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;white-space:nowrap;flex-wrap:wrap}
+.meta svg{width:22px;height:22px;flex:none}
+.tag{color:var(--rose)}
+a.tag{text-decoration:none}a.tag:hover{text-decoration:underline}
+.post h3{font-size:26px;margin:14px 0 10px}
+.post blockquote{margin:0 0 18px;font-family:"Libre Baskerville",Baskerville,serif;font-style:italic;font-size:15.5px;line-height:1.8;color:#5d5366;flex:1}
+.more{color:var(--rose);font-size:15px}
+.about{background:var(--paper);border-block:1px solid var(--line);text-align:center}
+.about p{margin:14px auto 0;max-width:52ch;font-family:"Libre Baskerville",Baskerville,serif;font-size:18px;line-height:1.7}
+.about .sig{font-style:italic;color:var(--rose)}
+/* vista de poema */
+.reader{display:none;padding:clamp(36px,6vw,80px) 0}
+.reader .wrap{max-width:700px}
+body.reading .home{display:none}
+body.reading .reader{display:block}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);text-decoration:none;font-size:15px}
+.back:hover,.back:focus-visible{color:var(--rose);outline:none}
+.reader h2{font-size:clamp(34px,5vw,50px);margin:18px 0 14px}
+.poem{margin:36px 0;font-family:"Libre Baskerville",Baskerville,serif;font-size:18px;line-height:1.9}
+.poem p{margin:0 0 1.4em}
+.poem span{display:block}
+.orn{display:block;margin:40px auto;width:140px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid var(--line);padding-top:24px}
+.pager a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;min-height:44px;background:var(--paper);font-family:"Libre Baskerville",Baskerville,serif;font-size:16px}
+.pager a:hover,.pager a:focus-visible{border-color:var(--rose);outline:none}
+.pager small{display:block;color:var(--mute);font:300 13px Jost,sans-serif}
+.pager .nx{text-align:right;grid-column:2}
+footer{color:var(--mute);font-size:14px;padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:600px){
+  .hero{padding-top:8px}
+  .scene{width:min(100%,300px)}
+  .poem{font-size:16.5px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">Poesía Postparto</a>
+    <nav><a href="#poemas">Poemas</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="home">
+    <section class="hero">
+      <div class="wrap">
+        <div class="scene"><svg viewBox="0 0 500 500" aria-hidden="true">
+            <defs>
+              <filter id="wc" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="16"/><feGaussianBlur stdDeviation="1.4"/></filter>
+              <filter id="wc2" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="8"/><feGaussianBlur stdDeviation=".6"/></filter>
+              <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f3d3d8" stop-opacity=".55"/><stop offset="1" stop-color="#f3d3d8" stop-opacity="0"/></radialGradient>
+              <linearGradient id="mtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9bcd4"/><stop offset="1" stop-color="#d9e2ec"/></linearGradient>
+              <linearGradient id="pet" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fbe8eb"/><stop offset=".6" stop-color="#eeb6c2"/><stop offset="1" stop-color="#d98ea1"/></linearGradient>
+              <path id="petal" d="M250 402 C230 372 234 334 250 304 C266 334 270 372 250 402Z"/>
+              <path id="petalS" d="M250 402 C234 378 237 350 250 326 C263 350 266 378 250 402Z"/>
+            </defs>
+            <circle cx="250" cy="250" r="230" fill="url(#halo)" filter="url(#wc)"/>
+            <g transform="translate(356 112)">
+              <path d="M0 -50 A50 50 0 1 0 0 50 A32 50 0 0 1 0 -50Z" fill="#ecd9a8" opacity=".75" filter="url(#wc)"/>
+              <path d="M0 -50 A50 50 0 1 0 0 50 A32 50 0 0 1 0 -50Z" fill="none" stroke="#3b3343" stroke-width="1.1" opacity=".8"/>
+            </g>
+            <g fill="#3b3343" opacity=".55"><circle cx="150" cy="92" r="1.3"/><circle cx="430" cy="190" r="1.1"/><circle cx="96" cy="170" r="1"/><path d="M210 60l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z"/></g>
+            <path d="M30 336 L120 262 L160 286 L210 228 L262 178 L318 240 L350 222 L400 268 L470 336Z" fill="url(#mtn)" opacity=".75" filter="url(#wc)"/>
+            <path d="M70 338 L150 296 L190 312 L240 280 L300 320 L380 300 L440 338Z" fill="#c9d6cc" opacity=".7" filter="url(#wc)"/>
+            <g fill="none" stroke="#3b3343" stroke-linecap="round" stroke-linejoin="round" filter="url(#wc2)">
+              <path d="M30 336 L120 262 L160 286 L210 228 L262 178 L318 240 L350 222 L400 268 L470 336" stroke-width="1.2"/>
+              <path d="M262 178 L248 206 L258 204 L244 232 M262 178 L276 202 L270 214 L286 228" stroke-width=".8" opacity=".7"/>
+            </g>
+            <ellipse cx="250" cy="404" rx="200" ry="34" fill="#cfdde8" opacity=".7" filter="url(#wc)"/>
+            <g fill="none" stroke="#3b3343" stroke-linecap="round" stroke-width=".8" opacity=".55"><path d="M90 398 h70 M120 412 h46 M330 398 h80 M320 414 h40 M196 428 h110 M226 440 h50"/></g>
+            <g filter="url(#wc)" opacity=".8"><ellipse cx="150" cy="404" rx="56" ry="12" fill="#a8c2a3"/><ellipse cx="358" cy="408" rx="48" ry="10" fill="#a8c2a3"/></g>
+            <g fill="url(#pet)" opacity=".85" filter="url(#wc)">
+              <use href="#petalS" transform="rotate(-70 250 402)"/><use href="#petalS" transform="rotate(70 250 402)"/>
+              <use href="#petal" transform="rotate(-46 250 402)"/><use href="#petal" transform="rotate(46 250 402)"/>
+              <use href="#petal" transform="rotate(-22 250 402)"/><use href="#petal" transform="rotate(22 250 402)"/><use href="#petal"/>
+            </g>
+            <g fill="none" stroke="#3b3343" stroke-width="1" stroke-linejoin="round" opacity=".85">
+              <use href="#petalS" transform="rotate(-70 250 402)"/><use href="#petalS" transform="rotate(70 250 402)"/>
+              <use href="#petal" transform="rotate(-46 250 402)"/><use href="#petal" transform="rotate(46 250 402)"/>
+              <use href="#petal" transform="rotate(-22 250 402)"/><use href="#petal" transform="rotate(22 250 402)"/><use href="#petal"/>
+            </g>
+            <ellipse cx="250" cy="400" rx="18" ry="5" fill="#ecd9a8" opacity=".9" filter="url(#wc2)"/>
+          </svg>
+</div>
+        <h1>Poesía <i>Postparto</i></h1>
+        <p>Versos sobre la maternidad, la montaña, el deseo y el renacer.</p>
+        <a class="btn" href="#poemas">Leer los poemas</a>
+      </div>
+    </section>
+
+    <section class="section" id="poemas">
+      <div class="wrap">
+        <nav class="cats" id="cats" aria-label="Categorías"></nav>
+        <div class="posts" id="posts"></div>
+      </div>
+    </section>
+  </div>
+
+  <article class="reader" id="reader" aria-live="polite">
+    <div class="wrap">
+      <a class="back" href="#poemas">← Todos los poemas</a>
+      <div class="meta" id="r-meta"></div>
+      <h2 id="r-title"></h2>
+      <div class="poem" id="r-poem"></div>
+      <svg class="orn" viewBox="0 0 140 30" aria-hidden="true">
+        <path d="M0 22h46M94 22h46" stroke="#ebe2d6"/>
+        <g fill="#eeb6c2" opacity=".7" stroke="#3b3343" stroke-width=".7">
+          <path d="M70 24 C64 16 65 8 70 2 C75 8 76 16 70 24Z"/>
+          <path d="M70 24 C62 20 58 14 58 8 C64 10 68 16 70 24Z"/>
+          <path d="M70 24 C78 20 82 14 82 8 C76 10 72 16 70 24Z"/>
+        </g>
+      </svg>
+      <nav class="pager" id="r-pager" aria-label="Más poemas"></nav>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap"><span>Poesía Postparto · Colibrí</span></div>
+</footer>
+
+<script>
+{
+const poems=[
+{id:"haberte-elegido",title:"Haberte elegido",date:"1 de diciembre de 2026",tag:"Desamor",d:"2026-12-01",
+text:`Mis ojos se vuelven a humedecer
+Ante el calor de un argumento sin resolver
+Busco formas de apagar mi corazón
+De los latidos iracundos
+Arrebatados por un sentimiento profundo
+Mi vergüenza es haber confiado
+Y tengo arrepentimiento por haberte amado
+
+Si volviera a elegir, elegiría haberte dejado ir
+Tuve noches en donde aún había razón
+Y mi intuición bailaba con el sentido común
+Supe que tu tormento era un tornado
+Pero mi corazón eligió tomarte ser amado
+
+De mis ojos brotan lágrimas de dolor
+Mi corazón se cansa de revivir a color
+Lo que vivimos y dimos por apego más que por amor`},
+{id:"soledad",title:"Soledad",date:"27 de noviembre de 2026",tag:"Maternidad",d:"2026-11-27",
+text:`Acompañada del motor de su vida
+La casa se llena de risas, las mañanas corridas
+Llega la noche y se siente sin compañía
+
+No hay vacío alrededor
+la casa se habita con las dos
+Una comienza su aventura de caminar
+la otra empieza a ver su mente al meditar
+
+La hija se enreda al hablar
+La madre se enreda al desear
+Una piensa que existen muchas lunas
+La otra sabe que solo hay una
+
+Llega la noche y no puede dejar de pensar
+Cómo será al crecer y volar
+Por biología se hacen necesitar
+Compañeras de vida con el tiempo serán`},
+{id:"cordada-para-elegir",title:"Cordada para elegir",date:"25 de noviembre de 2026",tag:"Montaña",d:"2026-11-25",
+text:`Hay sensaciones que no se pueden describir
+Cuando el andar se amalgama con el aire ligero y el pasto
+o con la arena y el fango
+A veces es nieve o un glaciar agonizando.
+
+Los pensamientos son el peor enemigo
+se vuelven rivales del cuerpo
+y las pendientes el único testigo
+de la lucha entre rendirse o continuar el camino
+
+Conquistar la cima raya en lo absurdo
+conquistarte a ti mismo es aún más burdo
+sentirte invencible por una causa sin rumbo
+
+Al ser testigo de la belleza de una cordillera
+los ojos se humedecen ante esa quimera
+sonriendo a la deriva de una cornisa
+con la emoción de haber llegado a una cima
+
+Es ahí donde habitan los taitas y los apus
+que tus piernas te llevaron
+ojalá los hayas respetado
+te crees invencible y jamás habías estado tan quebrado
+son ellos los que te devuelven abajo
+
+Tu mente juega con tu actitud
+piensas que es más difícil una noche fría en altitud
+que años de compartir con un cuerpo sin amor
+sin agallas de salir de donde no hay plenitud
+y vivir la vida con temor
+
+Siempre hay una cordada para salir
+o de la montaña o de donde no eres feliz
+Lo importante es tener el poder de elegir
+para sentirte libre sin desistir`},
+{id:"mi-pantano-vuelto-loto",title:"Mi pantano vuelto loto",date:"24 de noviembre de 2026",tag:"Deseo",d:"2026-11-24",
+text:`Cuando me encuentre contigo, podrás ver mi mente solo con tu mirada
+Tendrás algo de poeta con un alma libre desenfrenada
+Tu ímpetu no lo frena ni una sola fémina enamorada
+No importa cuánto dure, podrás humedecerme sin decirme nada
+acompañado de una sonrisa que al mismo tiempo me tranquiliza
+Como quien sabe que se viene, con complicidad de ambos en la mirada
+Me abres los poros de la piel
+con versos que me enviaste antes por la mañana
+Mis heridas son un pantano
+y yo un loto que lograste abrir porque me besaste el alma
+Mi cuerpo se vuelve casi inexistente con sudor y respiración sincronizada
+se une con el tuyo y sin esfuerzo te deseo
+sin miedo a ser lastimada
+Ahora confío en mi juicio y en lo que veo
+No me importa que no estarás por la mañana
+Quizás vuelvas porque nos une la mente y la piel
+O la piel y la mente
+volvemos porque queremos, cuando queremos
+Yo también tengo algo de locura con libertad incondicionada
+Nos unimos por momentos que explotan
+de ambos lados de la luna llena plateada`},
+{id:"mi-luna-menguante",title:"Mi Luna Menguante",date:"22 de noviembre de 2026",tag:"Maternidad",d:"2026-11-22",
+text:`Quién diría que tú me darías vida
+Todos pensarían que yo te la di con mis heridas
+Heridas de un vientre cansado
+De no tener nunca armonía
+
+Tu espera estuvo llena de tormenta
+Recitaba mantras para calmar la turbulencia
+De unas aguas violentadas por la decadencia
+De un padre adicto a destruir
+Lo que yo creía que quería construir
+
+Doscientos ochenta y tres días pasaste navegando adentro
+Yo sentía cómo tu cuerpo se mecía contento
+El galeno se anticipó a lo natural
+Invadiendo mis venas con una hormona artificial
+
+Sentí cómo mi vientre se contraía rápidamente
+Mi humor maldijo a todos con la mente
+Y así en un efímero instante
+A medianoche de una luna menguante
+Me reconociste para caminar contigo
+En este renacer nuestro aún vibrante`}
+];
+
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=29.530588853,NEW=Date.UTC(2000,0,6,18,14);
+const moonInfo=iso=>{const [y,m,d]=iso.split("-").map(Number);let age=((Date.UTC(y,m-1,d,18)-NEW)/864e5)%P;if(age<0)age+=P;
+  const f=(1-Math.cos(2*Math.PI*age/P))/2,wax=age<P/2;
+  const names=["Luna nueva","Luna creciente","Cuarto creciente","Gibosa creciente","Luna llena","Gibosa menguante","Cuarto menguante","Luna menguante"];
+  return {f,wax,name:names[Math.floor((age/P*8)+.5)%8]}};
+const moon=p=>{const {f,wax,name}=moonInfo(p.d),k=(Math.abs(1-2*f)*8).toFixed(2),cres=f<.5;
+  const path=wax?`M10 2A8 8 0 0 1 10 18A${k} 8 0 0 ${cres?0:1} 10 2Z`:`M10 2A8 8 0 0 0 10 18A${k} 8 0 0 ${cres?1:0} 10 2Z`;
+  return `<svg viewBox="0 0 20 20" role="img" aria-label="${name}"><title>${name}</title><circle cx="10" cy="10" r="8" fill="#cfc6d8" stroke="#3b3343" stroke-width=".6"/>${f>.02?`<path d="${path}" fill="#ecd9a8"/>`:""}</svg>`};
+const slug=t=>"cat-"+t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-");
+const meta=(p,link)=>`${moon(p)}<span>${esc(p.date)}</span><span>·</span><span>${moonInfo(p.d).name}</span><span>·</span>${link?`<a class="tag" href="#${slug(p.tag)}">${esc(p.tag)}</a>`:`<span class="tag">${esc(p.tag)}</span>`}`;
+const tags=[...new Set(poems.map(p=>p.tag))];
+const lines=t=>t.split("\n").filter(l=>l.trim());
+const excerpt=p=>lines(p.text).slice(0,3).map(esc).join("<br>");
+
+const postsEl=document.getElementById("posts"),catsEl=document.getElementById("cats");
+function renderList(cat){
+  catsEl.innerHTML=`<a href="#poemas" aria-current="${!cat}">Todos <small>${poems.length}</small></a>`+tags.map(t=>`<a href="#${slug(t)}" aria-current="${cat===t}">${esc(t)} <small>${poems.filter(p=>p.tag===t).length}</small></a>`).join("");
+  postsEl.innerHTML=poems.filter(p=>!cat||p.tag===cat).map(p=>`
+  <a class="post" href="#${p.id}">
+    <div class="meta">${meta(p)}</div>
+    <h3>${esc(p.title)}</h3>
+    <blockquote>${excerpt(p)}…</blockquote>
+    <span class="more">Leer poema →</span>
+  </a>`).join("");
+}
+renderList(null);
+
+const R={meta:document.getElementById("r-meta"),title:document.getElementById("r-title"),poem:document.getElementById("r-poem"),pager:document.getElementById("r-pager")};
+
+function show(){
+  const id=location.hash.slice(1);
+  const i=poems.findIndex(p=>p.id===id);
+  const cat=tags.find(t=>slug(t)===id);
+  if(i<0){
+    renderList(cat||null);
+    if(cat){document.body.classList.remove("reading");document.title=cat+" · Poesía Postparto";document.getElementById("poemas").scrollIntoView();return;}
+    const was=document.body.classList.contains("reading");
+    document.body.classList.remove("reading");
+    document.title="Poesía Postparto";
+    if(was&&id){const el=document.getElementById(id);if(el)el.scrollIntoView();}
+    return;
+  }
+  const p=poems[i];
+  R.meta.innerHTML=meta(p,true);
+  R.title.textContent=p.title;
+  R.poem.innerHTML=p.text.split(/\n\s*\n/).map(st=>`<p>${lines(st).map(l=>`<span>${esc(l)}</span>`).join("")}</p>`).join("");
+  const prev=poems[i+1],next=poems[i-1];
+  R.pager.innerHTML=(prev?`<a href="#${prev.id}"><small>← Anterior</small>${esc(prev.title)}</a>`:"")+(next?`<a class="nx" href="#${next.id}"><small>Siguiente →</small>${esc(next.title)}</a>`:"");
+  document.body.classList.add("reading");
+  document.title=p.title+" · Poesía Postparto";
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",show);
+show();
+}
+</script>
+</body>
+</html>

@@ -27,10 +27,10 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 nav{display:flex;gap:4px;flex-wrap:wrap}
 nav a{text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--mute);font-size:16px}
 nav a:hover,nav a:focus-visible{color:var(--rose);outline:none}
-.hero{text-align:center;padding:72px 0 64px;background:radial-gradient(ellipse at 50% 35%,#fff 0%,var(--bg) 70%)}
+.hero{text-align:center;padding:28px 0 56px;background:radial-gradient(ellipse at 50% 35%,#fff 0%,var(--bg) 70%)}
 .scene{width:min(100%,400px);margin:0 auto 14px}
 .scene svg{width:100%;height:auto;display:block}
-.scene img{width:100%;height:auto;display:block;mix-blend-mode:multiply;filter:brightness(1.06) contrast(1.02);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%)}
+.scene img{width:100%;height:auto;display:block;mix-blend-mode:multiply;filter:none}
 .hero h1{font-size:clamp(38px,6vw,66px);margin-top:-6px}
 .hero h1 i{color:var(--rose)}
 .hero p{color:var(--mute);font-size:18px;max-width:40ch;margin:14px auto 26px}
@@ -98,6 +98,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="home">
     <section class="hero">
       <div class="wrap">
+        <div class="scene"><img src="img/loto2.jpg" alt="Lotos en acuarela"></div>
         <h1>Poesía <i>Postparto</i></h1>
         <p>Versos sobre la maternidad, la montaña, el deseo y el renacer.</p>
         <a class="btn" href="#poemas">Leer los poemas</a>
